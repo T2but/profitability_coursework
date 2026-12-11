@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Управление рентабельностью клиентского портфеля</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+
+  <!-- Экран входа -->
+  <section id="login-view" class="login" hidden>
+    <form id="login-form" class="login-box" autocomplete="on" novalidate>
+      <div class="login-head">
+        <!-- ЛОГОТИП: положите файл в assets/logo.png (или измените путь в src). Если файла нет, картинка скрывается. -->
+        <img class="logo" src="assets/logo.png" alt="" onerror="this.remove()">
+        <div>
+          <div class="login-title">Управление рентабельностью</div>
+          <div class="login-sub">клиентский портфель</div>
+        </div>
+      </div>
+      <div class="login-body">
+        <div id="login-error" class="banner err" hidden></div>
+        <label class="fld">Логин
+          <input id="login-login" name="username" autocomplete="username" required autofocus>
+        </label>
+        <label class="fld">Пароль
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="btn primary" type="submit" id="login-submit">Войти</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Основное окно -->
+  <div id="app-view" class="app" hidden>
+    <header class="hd">
+      <!-- ЛОГОТИП в шапке: assets/logo.png -->
+      <img class="logo" src="assets/logo.png" alt="" onerror="this.remove()">
+      <b>Управление рентабельностью клиентского портфеля</b>
+      <span id="hd-user" class="hd-user"></span>
+      <button id="btn-logout" class="btn hd-btn" type="button">Выйти</button>
+    </header>
+    <nav id="mods" class="mods" aria-label="Модули"></nav>
+    <div id="tool" class="tool" role="toolbar" aria-label="Действия"></div>
+    <div id="docs" class="docs" role="tablist" aria-label="Открытые разделы"></div>
+    <div class="wrap">
+      <aside id="tree" class="tree" aria-label="Разделы модуля"></aside>
+      <main id="main" class="main"></main>
+    </div>
+    <footer class="sb">
+      <span id="sb-user"></span>
+      <span id="sb-role"></span>
+      <span id="sb-info">Записей: -</span>
+      <span id="sb-conn">Связь с сервером: не проверялась</span>
+    </footer>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toasts" aria-live="polite"></div>
+</body>
+</html>
