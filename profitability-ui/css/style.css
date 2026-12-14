@@ -109,3 +109,22 @@ td.empty{text-align:center;color:var(--mute);padding:18px}
 .toast.err{border-left-color:var(--neg)}
 @media (max-width:760px){.wrap{grid-template-columns:1fr}.tree{display:flex;overflow:auto;border-right:0;border-bottom:1px solid var(--bd)}.tree button{width:auto;white-space:nowrap}.fgrid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* архив [9]: панели показателей, отчёты */
+.stack{display:flex;flex-direction:column;gap:12px}
+.pad{padding:10px;display:flex;flex-direction:column;gap:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.kpi{background:#fff;border:1px solid var(--bd)}
+.kpi .bh{font-weight:400;font-size:12px;color:var(--mute)}
+.kpi .v{padding:8px 10px;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi .s{padding:0 10px 8px;font-size:12px;color:var(--mute)}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+.chart{padding:10px;overflow-x:auto}
+.cls{display:flex;gap:8px;padding:10px;flex-wrap:wrap}
+.cls div{flex:1;min-width:70px;border:1px solid var(--line);padding:8px;text-align:center}
+.cls b{display:block;font-size:20px}
+.note{font-size:12px;color:var(--mute)}
+tfoot th{border-top:2px solid var(--bd);background:#e1e6ec}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.rowflex{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}

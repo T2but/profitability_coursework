@@ -87,7 +87,7 @@ export default {
       const banner = h('div', { class: 'banner err', role: 'alert', hidden: true });
       const clientSel = h('select', null, h('option', { value: '' }, 'Выберите клиента'), ...cl.map((c) => h('option', { value: c.id }, c.name)));
       const dateIn = h('input', { type: 'date', value: existing ? existing.orderDate : today() });
-      const delivIn = h('input', { type: 'number', min: 0, step: 0.01, value: existing ? existing.deliveryCost : 0 });
+      const delivIn = h('input', { type: 'number', min: 0, step: 'any', value: existing ? existing.deliveryCost : 0 });
       if (existing) clientSel.value = String(existing.clientId);
       const tbody = h('tbody');
       const totalEl = h('span', null, '0,00 BYN');
@@ -106,9 +106,9 @@ export default {
       }
       function addRow(it) {
         const prod = h('select', null, h('option', { value: '' }, 'Выберите товар'), ...pr.map((p) => h('option', { value: p.id }, `${p.sku} - ${p.name}`)));
-        const qty = h('input', { class: 'num', type: 'number', min: 0.001, step: 0.001 });
-        const price = h('input', { class: 'num', type: 'number', min: 0, step: 0.01 });
-        const disc = h('input', { class: 'num', type: 'number', min: 0, max: 100, step: 0.01, placeholder: '0' });
+        const qty = h('input', { class: 'num', type: 'number', min: 0.001, step: 'any' });
+        const price = h('input', { class: 'num', type: 'number', min: 0, step: 'any' });
+        const disc = h('input', { class: 'num', type: 'number', min: 0, max: 100, step: 'any', placeholder: '0' });
         const cost = h('td', { class: 'r mute' }), line = h('td', { class: 'r' });
         if (it) { prod.value = String(it.productId); qty.value = it.quantity; price.value = it.price; disc.value = it.discountPct || ''; }
         const row = { prod, qty, price, disc, cost, line };

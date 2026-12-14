@@ -5,20 +5,16 @@ import clients from './pages/clients.js';
 import products from './pages/products.js';
 import orders from './pages/orders.js';
 import payments from './pages/payments.js';
-import { stub } from './pages/stub.js';
+import costs from './pages/costs.js';
+import dashboard from './pages/dashboard.js';
+import profitability from './pages/profitability.js';
+import discounts from './pages/discounts.js';
+import reports from './pages/reports.js';
+import erp from './pages/erp.js';
+import users from './pages/users.js';
 
-const ALL = ['ADMIN', 'ANALYST', 'SALES'];
-// Разделы. Страницы со stub появятся в следующих этапах.
-const PAGES = {
-  clients, products, orders, payments,
-  costs: stub('costs', 'Пулы затрат', 'costs', ['ADMIN', 'ANALYST']),
-  dashboard: stub('dashboard', 'Панель', 'analysis', ALL),
-  profitability: stub('profitability', 'Рентабельность клиентов', 'analysis', ALL),
-  discounts: stub('discounts', 'Скидки', 'analysis', ALL),
-  reports: stub('reports', 'Отчёты', 'analysis', ALL),
-  erp: stub('erp', 'Импорт из ERP', 'integration', ['ADMIN', 'ANALYST']),
-  users: stub('users', 'Пользователи', 'admin', ['ADMIN'])
-};
+// Разделы: идентификатор -> страница {id, title, module, roles, render(ctx)}.
+const PAGES = { clients, products, orders, payments, costs, dashboard, profitability, discounts, reports, erp, users };
 const MODULES = [
   { id: 'accounting', title: 'Учёт', pages: ['clients', 'products', 'orders', 'payments'] },
   { id: 'costs', title: 'Затраты', pages: ['costs'] },

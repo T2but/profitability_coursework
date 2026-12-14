@@ -33,7 +33,7 @@ export default {
       { name: 'sku', label: 'Артикул', required: true, maxlength: 40 },
       { name: 'unit', label: 'Единица измерения', maxlength: 20, placeholder: 'шт' },
       { name: 'name', label: 'Наименование', required: true, maxlength: 200, full: true },
-      { name: 'unitCost', label: 'Себестоимость единицы, BYN', type: 'number', required: true, min: 0, step: 0.01 }
+      { name: 'unitCost', label: 'Себестоимость единицы, BYN', type: 'number', required: true, min: 0, step: 'any' }
     ];
     const body = (d) => ({ sku: d.sku, name: d.name, unit: d.unit, unitCost: d.unitCost });
     async function add() {
